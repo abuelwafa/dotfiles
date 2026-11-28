@@ -24,3 +24,4 @@ k9s/clusters/*
 k9s/benchmaks/*
 
 pi/web-search-cache
+pi/agent/cache/interactive-shell

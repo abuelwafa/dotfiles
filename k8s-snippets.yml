@@ -155,6 +155,17 @@ spec:
             limits:
               memory: 1024Mi
               cpu: 1000m
+          securityContext:
+            runAsUser: 1001
+            runAsGroup: 1001
+            runAsNonRoot: true
+            priviliged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            procMount: Default
+            capabilities:
+              drop:
+                - ALL
 
 ---
 # service
