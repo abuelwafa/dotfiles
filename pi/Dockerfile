@@ -35,7 +35,7 @@ COPY --from=locale-base /usr/lib/locale/locale-archive /usr/lib/locale/locale-ar
 RUN npm install -g npm@latest
 
 # hadolint ignore=DL3059
-RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.6.1
+RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
 
 # copy pi config
 COPY --chown=node:node . /home/node/.pi
