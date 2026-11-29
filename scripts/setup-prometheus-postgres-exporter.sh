@@ -57,25 +57,25 @@ function main() {
 	fi
 
 	local tag_name # v2.0.3
-	tag_name="$(curl -fsSL https://api.github.com/repos/prometheus/node_exporter/releases/latest | jq -r '.tag_name')"
+	tag_name="$(curl -fsSL https://api.github.com/repos/prometheus-community/postgres_exporter/releases/latest | jq -r '.tag_name')"
 	[[ -n "${tag_name}" && "${tag_name}" != "null" ]] || {
 		echo "=> ERROR: Failed to resolve latest release" >&2
 		exit 1
 	}
-	echo "=> Found Prometheus Node Exporter version ${tag_name}"
+	echo "=> Found Prometheus Postgres Exporter version ${tag_name}"
 
 	local file_name
-	file_name="node_exporter-${tag_name#v}.linux-${cpu_arch}"
+	file_name="postgres_exporter-${tag_name#v}.linux-${cpu_arch}"
 
 	local download_url
-	download_url="https://github.com/prometheus/node_exporter/releases/download/${tag_name}/${file_name}.tar.gz"
+	download_url="https://github.com/prometheus-community/postgres_exporter/releases/download/${tag_name}/${file_name}.tar.gz"
 
 	curl -fSLO "${download_url}" --output-dir /tmp
 	echo "=> Extracting downloaded archive"
 	tar --extract -C /tmp -zv -f "/tmp/${file_name}.tar.gz"
-	sudo mv "/tmp/${file_name}/node_exporter" /usr/local/bin/node_exporter
-	sudo chown root:root /usr/local/bin/node_exporter
-	sudo chmod 755 /usr/local/bin/node_exporter
+	sudo mv "/tmp/${file_name}/postgres_exporter" /usr/local/bin/postgres_exporter
+	sudo chown root:root /usr/local/bin/postgres_exporter
+	sudo chmod 755 /usr/local/bin/postgres_exporter
 
 	# cleaning up
 	echo "=> Cleaning up downloaded files"
@@ -84,10 +84,10 @@ function main() {
 
 	echo "=> Setting up systemd service"
 
-	local service_file="/etc/systemd/system/prometheus-node-exporter.service"
+	local service_file="/etc/systemd/system/prometheus-postgres-exporter.service"
 	sudo tee "${service_file}" &> /dev/null <<- 'EOF'
 		[Unit]
-		Description=Prometheus Node Exporter
+		Description=Prometheus Postgres Exporter
 		After=network-online.target
 		Requires=network-online.target
 		Wants=network-online.target
@@ -95,7 +95,7 @@ function main() {
 
 		[Service]
 		Type=simple
-		User=node_exporter
+		User=postgres_exporter
 		Group=monitoring
 		Restart=on-failure
 		RestartSec=3
@@ -105,9 +105,9 @@ function main() {
 		ProtectControlGroups=true
 		ProtectKernelModules=true
 		ProtectKernelTunables=yes
-		SyslogIdentifier=node_exporter
+		SyslogIdentifier=postgres_exporter
 		LimitNOFILE=65536
-		ExecStart=/usr/local/bin/node_exporter \
+		ExecStart=/usr/local/bin/postgres_exporter \
 			--web.listen-address=127.0.0.1:9100
 
 		[Install]
@@ -118,11 +118,11 @@ function main() {
 	echo "=> Created systemd service file ${service_file}"
 
 	sudo systemctl daemon-reload
-	sudo systemctl enable prometheus-node-exporter
-	sudo systemctl restart prometheus-node-exporter
+	sudo systemctl enable prometheus-postgres-exporter
+	sudo systemctl restart prometheus-postgres-exporter
 
 	echo
-	echo -e "=> \e[90;102;2m INFO \e[m Prometheus Node exporter has been setup successfully."
+	echo -e "=> \e[90;102;2m INFO \e[m Prometheus Postgres exporter has been setup successfully."
 	echo "=> Finished in $(($(date +%s) - start_time)) seconds"
 	echo
 }

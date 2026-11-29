@@ -185,6 +185,7 @@ function pi() {
 
 alias pi-build='(cd ~/workspace/dotfiles/pi && docker build -t pi-sandboxed --progress plain -f Dockerfile .)'
 
+unset -f update_setup
 function update_machine_config() {
 	local os_name
 	os_name="$(uname -s)"

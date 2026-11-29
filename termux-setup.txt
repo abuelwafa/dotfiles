@@ -1,5 +1,6 @@
-installed packages
 ======================
+installed packages
+-----------
 bash
 bash-completion
 bat
@@ -37,6 +38,36 @@ tree
 tsu
 unzip
 vim
+shellcheck
+htop
+sqlite
 ===========================
 run termux-setup-storage to give termux access to external storage
+===========================
+other optional packages:
+-----------
+ffmpeg
+php
+libffi
+libxml2-utils
+===========================
+add the following to ~/.machine-config
+-----------
+export GIT_COMMITTER_EMAIL="mohamed.abuelwafa@gmail.com"
+export GIT_AUTHOR_EMAIL="mohamed.abuelwafa@gmail.com"
+
+# current implementation does not work on termux.
+export ENABLE_AUTOMATIC_SSH_AGENT="FALSE"
+
+export ENABLE_KUBE_PROMPT="TRUE"
+export ENABLE_NODE_PROMPT="TRUE"
+export ENABLE_GCP_PROMPT="FALSE"
+export ENABLE_AWS_PROMPT="FALSE"
+
+# source go bin directory
+if [[ -d "${HOME}/go/bin" ]]; then
+	export PATH="${PATH}:${HOME}/go/bin"
+fi
+
+unset -f update_setup
 ===========================

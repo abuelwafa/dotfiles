@@ -139,9 +139,7 @@ function serve() {
 
 alias lzd="lazydocker"
 
-# alias docker="sudo nerdctl"
-
-alias is_reboot_required='[ ! -f /var/run/reboot-required ] && echo "FALSE" || echo "TRUE"'
+alias is_reboot_required='[[ ! -f /var/run/reboot-required ]] && echo "FALSE" || echo "TRUE"'
 
 # function for downloading files from urls
 function download() {
@@ -440,6 +438,8 @@ function update_setup() {
 
 	sudo apt autoremove
 
+	sudo apt clean
+
 	curl -fsSL https://raw.githubusercontent.com/abuelwafa/dotfiles/master/bash/bashrc > ~/.bash_aliases
 
 	curl -fsSL https://raw.githubusercontent.com/abuelwafa/dotfiles/master/vim/.vimrc > ~/.vimrc
@@ -451,9 +451,9 @@ function update_setup() {
 	[[ -f /var/run/reboot-required ]] && echo "=> System reboot is required."
 }
 
-if [[ -v ENABLE_AUTOMATIC_SSH_AGENT ]]; then
-	start_ssh_agent
-fi
-
 # machine specific config/overrides
 [[ -s "${HOME}/.machine-config" ]] && source "${HOME}/.machine-config"
+
+if [[ "${ENABLE_AUTOMATIC_SSH_AGENT:-false}" == "true" ]]; then
+	start_ssh_agent
+fi
