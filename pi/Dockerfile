@@ -49,6 +49,8 @@ RUN ln -s /usr/bin/fdfind /usr/bin/fd
 # switch to the node user
 USER 1000:1000
 
+RUN mkdir -p /home/node/pi-sessions
+
 ENV npm_config_ignore_scripts='true'
 ENV PAGER='cat'
 ENV GIT_PAGER='cat'

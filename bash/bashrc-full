@@ -180,10 +180,10 @@ function pi() {
 		-v "${PWD}:/home/node/workspace" \
 		--mount type=bind,src="${HOME}"/workspace/dotfiles/pi,dst=/home/node/.pi,readonly \
 		-v "${HOME}/workspace/pi-sessions:/home/node/pi-sessions" \
-		pi-sandboxed "$@"
+		pi-sandboxed --no-approve --no-session "$@"
 }
 
-alias pi-build='(cd ~/workspace/dotfiles/pi && docker build -t pi-sandboxed -f Dockerfile .)'
+alias pi-build='(cd ~/workspace/dotfiles/pi && docker build -t pi-sandboxed --progress plain -f Dockerfile .)'
 
 function update_machine_config() {
 	local os_name
