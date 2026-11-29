@@ -62,6 +62,7 @@ alias glog1p='git log --graph --decorate --format=medium --stat --summary --date
 alias glog1pp='git log --graph --decorate --format=medium --stat --summary --patch --date-order'
 alias gst='git status'
 alias gdif='git diff --minimal --color --patch --stat'
+alias gdifs='git diff --minimal --color --patch --stat --staged'
 alias gpush='git push'
 alias ga='git add'
 alias gremote='git remote -v'

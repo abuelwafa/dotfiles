@@ -3,7 +3,7 @@ working_directory = "./workspace"
 import = []
 
 [window]
-decorations = "Full"
+decorations = "None"
 # blur = true
 opacity = 0.95
 startup_mode = "Maximized"

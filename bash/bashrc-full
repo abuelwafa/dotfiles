@@ -204,8 +204,6 @@ function update_machine_config() {
 
 	pi-build
 
-	nvim +PlugClean +PlugUpgrade +PlugUpdate +MasonToolsClean +MasonUpdate +MasonToolsUpdate +15sleep! +qall
-
 	command -v gcloud && gcloud components update || true
 
 	if command -v sdk &> /dev/null; then
@@ -214,6 +212,10 @@ function update_machine_config() {
 		sdk update
 		# sdk upgrade
 	fi
+
+	nvim +PlugClean +PlugUpgrade +PlugUpdate +MasonToolsClean +MasonUpdate +MasonToolsUpdate +15sleep! +qall
+
+	clear
 
 	if [[ "${os_name}" == "Darwin" ]]; then
 		sudo softwareupdate -iaR
